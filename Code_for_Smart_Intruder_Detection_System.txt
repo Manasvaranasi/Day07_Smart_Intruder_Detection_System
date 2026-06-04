@@ -1,0 +1,49 @@
+// Day 07 - Smart Intruder Detection System
+
+const int pirSensor = 2;
+const int greenLED = 3;
+const int redLED = 4;
+const int buzzer = 5;
+
+void setup() {
+
+  pinMode(pirSensor, INPUT);
+  pinMode(greenLED, OUTPUT);
+  pinMode(redLED, OUTPUT);
+  pinMode(buzzer, OUTPUT);
+
+  Serial.begin(9600);
+
+  Serial.println("SMART INTRUDER DETECTION SYSTEM");
+  Serial.println("==============================");
+}
+
+void loop() {
+
+  int motion = digitalRead(pirSensor);
+
+  if (motion == HIGH) {
+
+    digitalWrite(greenLED, LOW);
+    digitalWrite(redLED, HIGH);
+    digitalWrite(buzzer, HIGH);
+
+    Serial.println("⚠ ALERT!");
+    Serial.println("INTRUDER DETECTED");
+    Serial.println("MOTION DETECTED IN RESTRICTED AREA");
+    Serial.println("-----------------------------");
+  }
+  else {
+
+    digitalWrite(greenLED, HIGH);
+    digitalWrite(redLED, LOW);
+    digitalWrite(buzzer, LOW);
+
+    Serial.println("✓ SAFE");
+    Serial.println("NO MOTION DETECTED");
+    Serial.println("AREA SECURE");
+    Serial.println("-----------------------------");
+  }
+
+  delay(1000);
+}
